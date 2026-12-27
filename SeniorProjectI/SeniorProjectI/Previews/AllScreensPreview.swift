@@ -79,3 +79,57 @@ import SwiftUI
 #Preview("08 · Onboarding (Interactive)") {
     OnboardingView {}
 }
+
+// MARK: - Main App
+
+#Preview("09 · Main Tabs") {
+    MainTabView()
+}
+
+#Preview("10 · Today") {
+    NavigationStack {
+        TodayView()
+    }
+}
+
+#Preview("11 · Track") {
+    NavigationStack {
+        TrackView()
+    }
+}
+
+#Preview("12 · Session Feedback") {
+    SessionFeedbackView()
+}
+
+#Preview("13 · Health") {
+    NavigationStack {
+        HealthView()
+    }
+}
+
+#Preview("14 · Weekly Summary") {
+    NavigationStack {
+        WeeklySummaryView()
+    }
+}
+
+#Preview("15 · Profile") {
+    NavigationStack {
+        ProfileView()
+    }
+}
+
+// MARK: - Analysis
+
+#Preview("16 · Monthly Overview") {
+    NavigationStack {
+        MonthlyOverviewView()
+    }
+}
+
+#Preview("17 · Your Plan") {
+    NavigationStack {
+        PlanView()
+    }
+}
