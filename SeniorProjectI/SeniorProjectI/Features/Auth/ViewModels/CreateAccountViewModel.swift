@@ -13,6 +13,22 @@ final class CreateAccountViewModel {
     var confirmPassword = ""
     var showPassword = false
 
+    var hasTriedSubmit = false
+
+    /// Loose check: something@something.something. The backend does real validation.
+    var isEmailValid: Bool {
+        email.wholeMatch(of: /[^@\s]+@[^@\s]+\.[^@\s]+/) != nil
+    }
+    var isPasswordValid: Bool { password.count >= Self.minimumPasswordLength }
+    var canSubmit: Bool { isEmailValid && isPasswordValid }
+
+    var emailError: String? {
+        hasTriedSubmit && !isEmailValid ? "Enter a valid email address." : nil
+    }
+    var passwordError: String? {
+        hasTriedSubmit && !isPasswordValid ? "Use at least 8 characters." : nil
+    }
+
     static let minimumPasswordLength = 8
 
     var canContinue: Bool {
@@ -20,12 +36,6 @@ final class CreateAccountViewModel {
             && isEmailValid
             && password.count >= Self.minimumPasswordLength
             && password == confirmPassword
-    }
-
-    /// Loose check: something@something.something. The backend does real validation.
-    private var isEmailValid: Bool {
-        let parts = email.trimmingCharacters(in: .whitespaces).split(separator: "@")
-        return parts.count == 2 && !parts[0].isEmpty && parts[1].contains(".")
     }
 
     func createAccount() {

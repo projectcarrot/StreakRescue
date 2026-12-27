@@ -7,10 +7,9 @@ import SwiftUI
 
 /// Navigation container for onboarding. Welcome is the root screen.
 struct OnboardingView: View {
-    @State private var viewModel = OnboardingViewModel()
-
     /// Called when the user taps "Finish setup" on the last step.
     let onFinish: () -> Void
+    @State private var viewModel = OnboardingViewModel()
 
     var body: some View {
         NavigationStack(path: $viewModel.path) {
@@ -28,9 +27,9 @@ struct OnboardingView: View {
     private func destination(for route: OnboardingRoute) -> some View {
         switch route {
         case .createAccount:
-            CreateAccountView { viewModel.show(.profileSetup) }
+            CreateAccountView(viewModel: viewModel.createAccount) { viewModel.show(.profileSetup) }
         case .signIn:
-            SignInView()
+            SignInView(viewModel: viewModel.signIn) { onFinish() }
         case .profileSetup:
             ProfileSetupView(viewModel: viewModel.profile) { viewModel.show(.habitSelection) }
         case .habitSelection:

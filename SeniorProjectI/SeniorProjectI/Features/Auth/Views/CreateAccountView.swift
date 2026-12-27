@@ -6,7 +6,8 @@
 import SwiftUI
 
 struct CreateAccountView: View {
-    @State private var viewModel = CreateAccountViewModel()
+    /// Owned by OnboardingViewModel so typed values survive navigating back.
+    @Bindable var viewModel: CreateAccountViewModel
     @FocusState private var focusedField: Field?
     @Environment(\.dismiss) private var dismiss
 
@@ -40,33 +41,50 @@ struct CreateAccountView: View {
                     .textContentType(.name)
                     .submitLabel(.next)
 
-                    InputField(
-                        label: "Email address",
-                        placeholder: "you@example.com",
-                        systemImage: "envelope",
-                        text: $viewModel.email,
-                        isFocused: focusedField == .email
-                    )
-                    .focused($focusedField, equals: .email)
-                    .textContentType(.emailAddress)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.next)
+                    // Field + its error share a stack so the error sits close and left-aligned.
+                    VStack(alignment: .leading, spacing: 6) {
+                        InputField(
+                            label: "Email address",
+                            placeholder: "you@example.com",
+                            systemImage: "envelope",
+                            text: $viewModel.email,
+                            isFocused: focusedField == .email
+                        )
+                        .focused($focusedField, equals: .email)
+                        .textContentType(.emailAddress)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.next)
 
-                    InputField(
-                        label: "Password",
-                        placeholder: "At least 8 characters",
-                        systemImage: "lock",
-                        text: $viewModel.password,
-                        isSecure: !viewModel.showPassword,
-                        isFocused: focusedField == .password
-                    )
-                    .focused($focusedField, equals: .password)
-                    .textContentType(.newPassword)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.next)
+                        if let error = viewModel.emailError {
+                            Text(error)
+                                .font(Theme.Fonts.caption)
+                                .foregroundStyle(Theme.Colors.sangria)
+                        }
+                    }
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        InputField(
+                            label: "Password",
+                            placeholder: "At least 8 characters",
+                            systemImage: "lock",
+                            text: $viewModel.password,
+                            isSecure: !viewModel.showPassword,
+                            isFocused: focusedField == .password
+                        )
+                        .focused($focusedField, equals: .password)
+                        .textContentType(.newPassword)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.next)
+
+                        if let error = viewModel.passwordError {
+                            Text(error)
+                                .font(Theme.Fonts.caption)
+                                .foregroundStyle(Theme.Colors.sangria)
+                        }
+                    }
 
                     InputField(
                         label: "Confirm password",
@@ -90,11 +108,12 @@ struct CreateAccountView: View {
                     .padding(.bottom, 28)
 
                 Button("Continue") {
+                    viewModel.hasTriedSubmit = true
+                    guard viewModel.canContinue else { return }
                     viewModel.createAccount()
                     onContinue()
                 }
                 .buttonStyle(.primary)
-                .disabled(!viewModel.canContinue)
                 .padding(.bottom, 24)
 
                 OrDivider()
@@ -188,6 +207,6 @@ private struct OutlinedButtonStyle: ButtonStyle {
 
 #Preview {
     NavigationStack {
-        CreateAccountView {}
+        CreateAccountView(viewModel: CreateAccountViewModel()) {}
     }
 }
