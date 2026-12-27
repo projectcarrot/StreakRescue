@@ -28,12 +28,14 @@ import SwiftUI
 
 #Preview("02 · Create Account") {
     NavigationStack {
-        CreateAccountView {}
+        CreateAccountView(viewModel: CreateAccountViewModel()) {}
     }
 }
 
 #Preview("03 · Sign In") {
-    SignInView()
+    NavigationStack {
+        SignInView(viewModel: SignInViewModel()) {}
+    }
 }
 
 // MARK: - Setup Steps

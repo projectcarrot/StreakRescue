@@ -20,7 +20,8 @@ enum OnboardingRoute: Hashable {
 @Observable
 final class OnboardingViewModel {
     var path: [OnboardingRoute] = []
-
+    let createAccount = CreateAccountViewModel()
+    let signIn = SignInViewModel()
     let profile = ProfileSetupViewModel()
     let habits = HabitSelectionViewModel()
     let goals = GoalSetupViewModel()
