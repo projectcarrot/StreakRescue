@@ -113,7 +113,17 @@ private struct CheckBadge: View {
     }
 }
 
-#Preview {
+#Preview("Selected") {
+    let viewModel = HabitSelectionViewModel()
+    for habit in [HabitOption.sleep, .walking, .studying, .reading] {
+        viewModel.toggle(habit)
+    }
+    return NavigationStack {
+        HabitSelectionView(viewModel: viewModel) {}
+    }
+}
+
+#Preview("Empty") {
     NavigationStack {
         HabitSelectionView(viewModel: HabitSelectionViewModel()) {}
     }

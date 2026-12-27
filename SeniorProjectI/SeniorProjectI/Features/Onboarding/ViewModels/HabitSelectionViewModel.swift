@@ -28,6 +28,14 @@ enum HabitCategory: CaseIterable, Identifiable {
         }
     }
 
+    /// Circle behind a habit's icon on goal cards.
+    var iconFill: Color {
+        switch self {
+        case .health: Theme.Colors.blue.opacity(0.6)
+        case .academic: Theme.Colors.pink.opacity(0.7)
+        }
+    }
+
     /// Background of the habit tiles in this category.
     var tileFill: Color {
         switch self {

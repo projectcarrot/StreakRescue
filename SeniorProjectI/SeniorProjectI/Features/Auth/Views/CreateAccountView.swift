@@ -95,7 +95,6 @@ struct CreateAccountView: View {
                 }
                 .buttonStyle(.primary)
                 .disabled(!viewModel.canContinue)
-                .opacity(viewModel.canContinue ? 1 : 0.5)
                 .padding(.bottom, 24)
 
                 OrDivider()
