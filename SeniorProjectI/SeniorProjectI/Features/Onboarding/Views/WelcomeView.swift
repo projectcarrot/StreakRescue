@@ -61,29 +61,10 @@ struct WelcomeView: View {
                     .buttonStyle(.link)
             }
             .padding(.horizontal, Theme.Layout.screenPadding)
-            .padding(.bottom, 16)
+            .padding(.bottom, 34)
         }
         .background { DecorativeCircles() }
         .toolbarVisibility(.hidden, for: .navigationBar)
-    }
-}
-
-/// White rounded tile with the flame logo.
-private struct AppIconTile: View {
-    var body: some View {
-        Image(systemName: "flame")
-            .font(.system(size: 24, weight: .semibold))
-            .foregroundStyle(Theme.Colors.sangria)
-            .frame(width: 45, height: 45)
-            .background(Theme.Colors.blue, in: .circle)
-            .frame(width: 77, height: 77)
-            .background(Theme.Colors.background, in: .rect(cornerRadius: 18))
-            .overlay {
-                RoundedRectangle(cornerRadius: 18)
-                    .stroke(Theme.Colors.sangria, lineWidth: 1)
-            }
-            .shadow(color: Theme.Colors.sangria.opacity(0.12), radius: 10, y: 4)
-            .accessibilityHidden(true)
     }
 }
 
@@ -123,8 +104,8 @@ private struct DecorativeCircles: View {
 
             Circle()
                 .fill(Theme.Colors.blue.opacity(0.33))
-                .frame(width: 232, height: 232)
-                .offset(x: 40, y: -55)
+                .frame(width: 270, height: 270)
+                .offset(x: 77, y: -59)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
 
             Circle()
@@ -136,7 +117,7 @@ private struct DecorativeCircles: View {
             Circle()
                 .fill(Theme.Colors.pink.opacity(0.4))
                 .frame(width: 182, height: 182)
-                .offset(x: -71, y: -164)
+                .offset(x: -71, y: -182)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
         }
         .ignoresSafeArea()

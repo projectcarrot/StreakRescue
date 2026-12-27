@@ -14,6 +14,10 @@ struct InputField: View {
     var isSecure = false
     var isFocused = false
 
+    private var prompt: Text {
+        Text(placeholder).foregroundStyle(Theme.Colors.brownSecondary.opacity(0.7))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
@@ -23,15 +27,15 @@ struct InputField: View {
             HStack(spacing: 12) {
                 Image(systemName: systemImage)
                     .font(.system(size: 15))
-                    .foregroundStyle(Theme.Colors.brownSecondary)
+                    .foregroundStyle(Theme.Colors.blue)
                     .frame(width: 20)
                     .accessibilityHidden(true)
 
                 Group {
                     if isSecure {
-                        SecureField(placeholder, text: $text)
+                        SecureField(label, text: $text, prompt: prompt)
                     } else {
-                        TextField(placeholder, text: $text)
+                        TextField(label, text: $text, prompt: prompt)
                     }
                 }
                 .font(Theme.Fonts.input)

@@ -14,7 +14,7 @@ struct HealthConnectView: View {
         SetupStepContainer(
             step: .health,
             title: "Connect Apple Health",
-            subtitle: Text("Sleep, steps and workouts sync on their own."),
+//            subtitle: Text("Sleep, steps and workouts sync on their own."),
             continueTitle: "Finish setup",
             onContinue: {
                 viewModel.finish()
@@ -42,9 +42,9 @@ struct HealthConnectView: View {
                 VStack(spacing: 0) {
                     HealthSyncRow(title: "Sleep", subtitle: "Time asleep", systemImage: "moon", isOn: $viewModel.syncSleep)
                     Divider().overlay(Theme.Colors.border)
-                    HealthSyncRow(title: "Steps", subtitle: "Daily step count", systemImage: "shoeprints.fill", isOn: $viewModel.syncSteps)
+                    HealthSyncRow(title: "Walking", subtitle: "Daily step count", systemImage: "shoeprints.fill", isOn: $viewModel.syncSteps)
                     Divider().overlay(Theme.Colors.border)
-                    HealthSyncRow(title: "Workouts", subtitle: "Type and duration", systemImage: "waveform.path.ecg", isOn: $viewModel.syncWorkouts)
+                    HealthSyncRow(title: "Exercises", subtitle: "Type and duration", systemImage: "dumbbell.fill", isOn: $viewModel.syncWorkouts)
                 }
                 .background(Theme.Colors.background, in: .rect(cornerRadius: Theme.Layout.cardRadius))
                 .overlay {

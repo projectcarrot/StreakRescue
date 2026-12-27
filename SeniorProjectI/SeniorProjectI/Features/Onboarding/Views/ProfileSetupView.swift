@@ -88,7 +88,6 @@ private struct QuestionCard<Chips: View>: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.Colors.background, in: .rect(cornerRadius: Theme.Layout.cardRadius))
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Layout.cardRadius)
                 .stroke(Theme.Colors.brown, lineWidth: 1)
@@ -96,7 +95,19 @@ private struct QuestionCard<Chips: View>: View {
     }
 }
 
-#Preview {
+#Preview("Filled in") {
+    let viewModel = ProfileSetupViewModel()
+    viewModel.ageRange = .age18to24
+    viewModel.classSchedule = .mornings
+    viewModel.bedtime = .from22to00
+    viewModel.toggle(.sleep)
+    viewModel.toggle(.studyConsistency)
+    return NavigationStack {
+        ProfileSetupView(viewModel: viewModel) {}
+    }
+}
+
+#Preview("Empty") {
     NavigationStack {
         ProfileSetupView(viewModel: ProfileSetupViewModel()) {}
     }

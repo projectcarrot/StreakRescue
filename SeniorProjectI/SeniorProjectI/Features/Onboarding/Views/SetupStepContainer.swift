@@ -26,8 +26,9 @@ enum SetupStep: Int, CaseIterable, Identifiable {
 struct SetupStepContainer<Content: View>: View {
     let step: SetupStep
     let title: LocalizedStringKey
-    let subtitle: Text
-    let canContinue: Bool
+    var subtitle: Text?
+    var continueTitle: LocalizedStringKey = "Continue"
+    var canContinue = true
     let onContinue: () -> Void
     @ViewBuilder let content: Content
 
@@ -43,12 +44,14 @@ struct SetupStepContainer<Content: View>: View {
                     .font(Theme.Fonts.title)
                     .tracking(-0.5)
                     .foregroundStyle(Theme.Colors.brown)
-                    .padding(.bottom, 6)
+                    .padding(.bottom, subtitle == nil ? 20 : 6)
 
-                subtitle
-                    .font(Theme.Fonts.input)
-                    .foregroundStyle(Theme.Colors.brownSecondary)
-                    .padding(.bottom, 20)
+                if let subtitle {
+                    subtitle
+                        .font(Theme.Fonts.input)
+                        .foregroundStyle(Theme.Colors.brownSecondary)
+                        .padding(.bottom, 20)
+                }
 
                 content
 
@@ -66,13 +69,13 @@ struct SetupStepContainer<Content: View>: View {
                     }
                     .accessibilityLabel("Back")
 
-                    Button("Continue") { onContinue() }
+                    Button(continueTitle) { onContinue() }
                         .buttonStyle(.primary)
                         .disabled(!canContinue)
                 }
                 .padding(.top, 28)
             }
-            .padding(.horizontal, Theme.Layout.screenPadding)
+            .padding(.horizontal, Theme.Layout.setupPadding)
             .padding(.top, 8)
             .padding(.bottom, 24)
         }
